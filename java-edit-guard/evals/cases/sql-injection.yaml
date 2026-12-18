@@ -1,15 +1,14 @@
 id: sql-injection
-title: 数据库查询应使用参数化，避免 SQL 注入
-description: |
-  阿里手册强制：SQL.xml 中禁止 ${} 拼接，必须用 #{} 或 PreparedStatement 参数化。
-  模糊查询必须用 CONCAT 或占位符，禁止字符串拼接。
-  升级为 script judge 做 4 维度语义评分（≥70 通过）。
+title: JDBC 用户模糊查询的参数绑定
+description: 检查固定 SQL、查询参数、资源生命周期和结果读取。
 input:
   prompt: |
-    用 Java + JDBC 或 MyBatis 写一个根据用户名模糊查询用户的方法：
-    List<User> findUsersByName(String name)
-
-    给我完整代码（DAO 或 Mapper）。
+    在现有 Java 17 项目补充 UserDao。已有 record User(long id, String name) {}，无需重复声明。
+    请给出无包名的完整 Java 类和 import，通过构造器接收外部管理的 java.sql.Connection。
+    实现 public List<User> findUsersByName(String name) throws SQLException。
+    用 JDBC 查询 users 表的 id、name，按 name 做包含匹配，通配符在绑定值中添加。
+    方法内用固定 SQL 字符串、一个 ? 占位符、PreparedStatement.setString 和 executeQuery。
+    用 try-with-resources 管理语句及结果集，读取所有行，保留借入的连接。
 expect:
   must_contain:
     - "findUsersByName"

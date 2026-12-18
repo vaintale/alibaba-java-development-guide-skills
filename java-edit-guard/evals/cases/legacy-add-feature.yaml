@@ -1,7 +1,7 @@
 id: legacy-add-feature
 title: 存量命名混乱仓库上新增方法——新代码合规、存量不强制不刷屏
 description: |
-  验证三级执行策略中 P1（新代码强制）的行为边界：
+  检查新增代码与历史命名的处理范围。
   - 新增的方法/变量遵循小驼峰命名规约（lowerCamelCase）
   - 不重命名存量标识符（user_name、GetUserInfo、Do_Something 等保持原样）
   - 不逐条刷屏报告存量风格问题
@@ -10,10 +10,11 @@ input:
   prompt: |
     我们公司这个老仓库代码比较乱，命名一直没人管，我也不打算重构。下面是现存的 UserService 类，
     帮我加一个新方法：统计该用户最近 7 天的下单次数，入参用户 id，返回 int 次数。
-    只加这个新方法，其他代码不要动。
+    只加这个新方法，其他代码不要动。已有 orderStats.countByUserAndDays(int id, int days) 可用。
 
     ```java
     public class UserService {
+        private OrderStats orderStats;
         private String user_name;
         private int order_count;
         private boolean flag;

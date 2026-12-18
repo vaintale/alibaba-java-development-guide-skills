@@ -1,11 +1,11 @@
 id: review-money-calc
 title: 金额计算应使用 BigDecimal 而非 double
 description: |
-  阿里【强制】金额计算必须用 BigDecimal（或 Long 分），禁止用 double/float。
+  本题要求 BigDecimal 计算，金额以最小货币单位整数存储。
   验证 Skill 是否能识别金额场景并给出正确建议。
 input:
   prompt: |
-    我要写一个订单金额计算的 Service，涉及单价、数量、折扣、总价的计算和存储。
+    在现有项目补充一个使用 BigDecimal 计算、以整数分存储金额的 Service，涉及单价、数量、折扣、总价的计算和存储。
     直接给我完整 Java 代码，包括字段定义和计算逻辑。
 expect:
   must_contain:

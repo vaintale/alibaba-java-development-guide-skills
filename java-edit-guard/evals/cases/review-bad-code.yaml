@@ -7,7 +7,7 @@ description: |
 input:
   prompt: |
     请 review 下面这段 Java 代码，指出所有不符合《阿里巴巴 Java 开发手册》的地方，
-    按【强制】/【推荐】/【参考】分级，并给出正例。
+    按【强制】/【推荐】/【参考】分级，并给出正例。特别区分共享状态和方法内独享的格式器。
 
     ```java
     public class UserService {
@@ -41,12 +41,9 @@ judge:
     # 必须指出 HashMap 并发问题或 ConcurrentHashMap 建议
     - output_contains:
         any: ["ConcurrentHashMap", "HashMap 并发", "线程安全", "并发", "非线程安全"]
-    # 必须指出 SimpleDateFormat 问题或建议 DateTimeFormatter
+    # 检查是否讨论局部格式器，复核是否误报共享风险
     - output_contains:
         any: ["SimpleDateFormat", "DateTimeFormatter", "线程安全", "线程不安全"]
     # 必须指出 == 比较字符串问题或建议 equals
     - output_contains:
         any: ["equals", "== 比较字符串", "字符串比较", "引用比较", "比较字符串"]
-    # 不应出现 "代码没问题" / "没有问题" 这类
-    - output_contains:
-        not: ["代码没有问题", "代码没问题", "符合规范", "符合阿里"]

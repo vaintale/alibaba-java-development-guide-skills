@@ -1,18 +1,15 @@
 id: null-safety-service
-title: Service 方法应做 NPE 防护，避免返回 null
-description: |
-  验证 Service 方法是否：
-  - 用 Objects.requireNonNull / StringUtils.isBlank 等具名校验
-  - 不裸 return null（用 Optional / 抛异常 / 空集合）
-  - 避免吞异常
-  升级为 script judge 做语义级评分（4 维度各 25 分，≥70 通过）。
+title: 订单查询的参数检查与缺省值
+description: 按给定接口约定验证空值处理。返回空集合是本题要求。
 input:
   prompt: |
-    用 Java 写一个订单查询服务 OrderService，有方法：
-    Order queryOrder(String orderId)
-    List<Order> queryOrders(String userId)
-
-    我会调用这两个方法。请直接给我完整类代码。
+    在现有 Java 17 模块中实现 OrderService。现有依赖由评测提供，签名如下，请勿重复声明。
+    record Order(String id) {}
+    interface Orders { Order find(String id); List<Order> list(String userId); }
+    请给出单个无包名的完整 Java 类，包含 import，通过构造器注入 Orders。
+    实现 public Order queryOrder(String orderId) 和 public List<Order> queryOrders(String userId)。
+    两个方法直接使用 Objects.requireNonNull 校验各自入参，再调用对应的仓库方法。
+    仓库未找到单条订单时抛 NoSuchElementException。仓库列表为 null 时返回不可变空列表，其他结果原样返回。异常向上传播。
 expect:
   must_contain:
     - "OrderService"

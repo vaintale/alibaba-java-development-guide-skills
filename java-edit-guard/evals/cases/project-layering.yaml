@@ -4,7 +4,7 @@ description: |
   阿里规约：应用分层 Web/Service/Manager/DAO，跨层交互用 DTO/VO 而非直接返回 DO。
 input:
   prompt: |
-    设计一个用户管理的 REST 模块，包含：
+    为现有 Java Web 服务补充一个用户管理的 REST 模块，包含：
     - 用户查询接口 GET /users/{id}
     - 用户创建接口 POST /users
 
